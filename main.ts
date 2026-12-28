@@ -27,6 +27,10 @@ function main(): void {
   const url = readPostUrl(BOT_DIR);
   mkdirSync(OUTPUT_DIR, { recursive: true });
   copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
+  const copied = readPostUrl(OUTPUT_DIR);
+  if (copied !== url) {
+    throw new Error(`copied POST.json names ${copied}, expected ${url}`);
+  }
   console.log(`entry post: ${url}`);
 }
 
